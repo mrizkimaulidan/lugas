@@ -1,0 +1,17 @@
+name = "Lugas"
+license = "MIT"
+licenselink = "https://github.com/mrizkimaulidan/lugas/blob/main/LICENSE"
+description = "A minimalist, zero-dependency blogging theme for Hugo with build-time MathML and adaptive syntax highlighting."
+homepage = "https://github.com/mrizkimaulidan/lugas"
+demosite = "https://www.mrizkimaulidan.my.id/"
+tags = ["blog", "minimal", "minimalist", "dark-mode", "light-mode", "mathml", "clean", "typography"]
+features = ["zero-dependency", "dark-mode", "mathml", "syntax-highlighting", "rss", "seo"]
+
+[author]
+  name = "Muhammad Rizki Maulidan"
+  homepage = "https://www.mrizkimaulidan.my.id/"
+
+[original]
+  author = "Dominik Ritzenhoff"
+  homepage = "https://github.com/ddritzenhoff"
+  repo = "https://github.com/ddritzenhoff/ritzy"
