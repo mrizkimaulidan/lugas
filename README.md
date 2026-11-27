@@ -2,7 +2,7 @@
 
 A minimalist, zero-dependency blogging theme for Hugo.
 
-![Screenshot of the Lugas theme](images/screenshot.png)
+![Screenshot of the Lugas theme](https://raw.githubusercontent.com/mrizkimaulidan/lugas/main/images/screenshot.png)
 
 ## Features
 
@@ -128,9 +128,13 @@ Images in posts are automatically centered and responsive. Add a caption by plac
 hugo new posts/<post-name>.md
 ```
 
-## Credits
+## Credits & Differences from Ritzy
 
-Inspired by and adapted from [Ritzy](https://github.com/ddritzenhoff/ritzy) by Dominik Ritzenhoff.
+Lugas is inspired by and adapted from [Ritzy](https://github.com/ddritzenhoff/ritzy) by Dominik Ritzenhoff (MIT License), sharing a minimalist editorial spirit while introducing distinct technical features for Hugo `v0.170.1+`:
+
+- **Build-time MathML (`transform.ToMath`):** Converts LaTeX expressions into native MathML during Hugo build via a custom passthrough render hook without client-side math libraries.
+- **Zero-flicker dark/light toggle & adaptive Chroma:** Pairs system theme detection and persistent toggle state with automatic GitHub Light/Dark code highlighting and a copy button.
+- **Hugo Pipes asset pipeline & custom markup hooks:** Bundles, minifies, and inlines CSS while minifying/fingerprinting JS, alongside custom render hooks (`render-passthrough.html`, `render-table.html`) and template structure.
 
 ## License
 
