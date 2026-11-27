@@ -1,0 +1,31 @@
+{{ define "main" }}
+<!-- Section header -->
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}
+  <p class="meta">{{ . }}</p>
+  {{ end }}
+</header>
+
+<!-- Reverse-chronological entry list -->
+<section>
+  {{ range .Pages.ByDate.Reverse }}
+  <article class="entry-item entry-item--bordered">
+    <a href="{{ .RelPermalink }}" class="entry-link">
+      <div class="entry-title">{{ .Title }}</div>
+      {{ if not .Date.IsZero }}
+      <div class="meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      </div>
+      {{ end }}
+      {{ with .Description }}
+      <div class="entry-desc">{{ . }}</div>
+      {{ end }}
+    </a>
+  </article>
+  {{ end }}
+</section>
+
+<!-- Back to home navigation -->
+<a href="{{ "/" | relURL }}" class="back-link">← Back to home</a>
+{{ end }}

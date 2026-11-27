@@ -1,0 +1,22 @@
+baseURL = 'https://example.org/'
+locale = 'en-us'
+title = 'Lugas Theme Demo'
+theme = 'lugas'
+enableRobotsTXT = true
+
+[params]
+  author = 'Lugas Theme'
+  description = 'A zero-dependency, minimalist Hugo theme built for essays and technical writing.'
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.extensions.passthrough]
+      enable = true
+      [markup.goldmark.extensions.passthrough.delimiters]
+        block = [['\[', '\]'], ['$$', '$$']]
+        inline = [['\(', '\)'], ['$', '$']]

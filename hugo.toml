@@ -1,0 +1,23 @@
+name = "Lugas"
+license = "MIT"
+licenselink = "https://github.com/mrizkimaulidan/lugas/blob/main/LICENSE"
+description = "A zero-dependency, minimalist Hugo theme built for essays and technical writing."
+homepage = "https://github.com/mrizkimaulidan/lugas"
+demosite = "https://www.mrizkimaulidan.my.id/"
+min_version = "0.170.1"
+tags = ["minimal", "blog", "typography", "dark-mode", "responsive", "clean"]
+features = ["dark-mode", "syntax-highlighting", "katex", "zero-dependency"]
+
+[author]
+  name = "Muhammad Rizki Maulidan"
+  homepage = "https://www.mrizkimaulidan.my.id/"
+
+[original]
+  name = "ritzy"
+  homepage = "https://github.com/ddritzenhoff/ritzy"
+  repo = "https://github.com/ddritzenhoff/ritzy"
+
+[module]
+  [module.hugoVersion]
+    extended = false
+    min = "0.170.1"

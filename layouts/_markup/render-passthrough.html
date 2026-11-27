@@ -1,0 +1,14 @@
+{{- /* Render LaTeX passthrough delimiters into build-time MathML */ -}}
+{{- $opts := dict "output" "mathml" "displayMode" (eq .Type "block") -}}
+{{- with try (transform.ToMath .Inner $opts) -}}
+  {{- with .Err -}}
+    {{- errorf "ToMath failed at %s: %s" $.Position . -}}
+  {{- else -}}
+    {{- /* Wrap display equations for horizontal scrolling; output inline math directly */ -}}
+    {{- if eq $.Type "block" -}}
+      <div class="math-block">{{ .Value }}</div>
+    {{- else -}}
+      {{ .Value }}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

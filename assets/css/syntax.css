@@ -1,0 +1,263 @@
+/* ==========================================================================
+   Syntax Highlighting Tokens (Light & Dark Mode)
+   ========================================================================== */
+:root {
+    --syn-fg: #24292f;
+    --syn-err: #cf222e;
+    --syn-hl: rgba(175, 184, 193, 0.22);
+    --syn-ln: #8c959f;
+    --syn-kw: #cf222e;
+    --syn-const: #0550ae;
+    --syn-cls: #953800;
+    --syn-fn: #8250df;
+    --syn-tag: #116329;
+    --syn-str: #0a3069;
+    --syn-num: #0550ae;
+    --syn-cmt: #59636e;
+    --syn-del: #82071e;
+    --syn-del-bg: #ffebe9;
+    --syn-add: #116329;
+    --syn-add-bg: #dafbe1;
+}
+
+html[data-theme="dark"] {
+    --syn-fg: #e6edf3;
+    --syn-err: #f85149;
+    --syn-hl: rgba(110, 118, 129, 0.35);
+    --syn-ln: #6e7681;
+    --syn-kw: #ff7b72;
+    --syn-const: #79c0ff;
+    --syn-cls: #f0883e;
+    --syn-fn: #d2a8ff;
+    --syn-tag: #7ee787;
+    --syn-str: #a5d6ff;
+    --syn-num: #a5d6ff;
+    --syn-cmt: #8b949e;
+    --syn-del: #ffa198;
+    --syn-del-bg: #490202;
+    --syn-add: #56d364;
+    --syn-add-bg: #0f5323;
+}
+
+/* Follow OS dark mode unless explicitly overridden to light */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --syn-fg: #e6edf3;
+        --syn-err: #f85149;
+        --syn-hl: rgba(110, 118, 129, 0.35);
+        --syn-ln: #6e7681;
+        --syn-kw: #ff7b72;
+        --syn-const: #79c0ff;
+        --syn-cls: #f0883e;
+        --syn-fn: #d2a8ff;
+        --syn-tag: #7ee787;
+        --syn-str: #a5d6ff;
+        --syn-num: #a5d6ff;
+        --syn-cmt: #8b949e;
+        --syn-del: #ffa198;
+        --syn-del-bg: #490202;
+        --syn-add: #56d364;
+        --syn-add-bg: #0f5323;
+    }
+}
+
+/* ==========================================================================
+   Chroma Layout & Line Numbers
+   ========================================================================== */
+.bg,
+.chroma {
+    color: var(--syn-fg);
+    background-color: transparent;
+    -webkit-text-size-adjust: none;
+}
+
+.chroma .line {
+    display: flex;
+}
+
+.chroma .lnlinks {
+    outline: none;
+    text-decoration: none;
+    color: inherit;
+}
+
+.chroma .lntd {
+    vertical-align: top;
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+
+.chroma .lntable {
+    border-spacing: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+
+.chroma .hl {
+    background-color: var(--syn-hl);
+}
+
+.chroma .w {
+    color: var(--syn-ln);
+}
+
+.chroma .err {
+    color: var(--syn-err);
+}
+
+.chroma .gr {
+    color: var(--syn-del);
+}
+
+.chroma .lnt,
+.chroma .ln {
+    white-space: pre;
+    user-select: none;
+    margin-right: 0.4em;
+    padding: 0 0.4em;
+    color: var(--syn-ln);
+}
+
+/* ==========================================================================
+   Chroma Token Styles
+   ========================================================================== */
+
+/* Keywords, Types & Operators */
+.chroma .k,
+.chroma .kd,
+.chroma .kn,
+.chroma .kr,
+.chroma .kt,
+.chroma .nn,
+.chroma .gt {
+    color: var(--syn-kw);
+}
+
+.chroma .o,
+.chroma .ow,
+.chroma .or {
+    color: var(--syn-kw);
+    font-weight: bold;
+}
+
+/* Constants, Variables, Properties & Headings */
+.chroma .kc,
+.chroma .kp,
+.chroma .py,
+.chroma .nv,
+.chroma .vc,
+.chroma .vg,
+.chroma .vi,
+.chroma .vm,
+.chroma .ld,
+.chroma .sa,
+.chroma .dl,
+.chroma .se,
+.chroma .sh,
+.chroma .sr,
+.chroma .gu {
+    color: var(--syn-const);
+}
+
+.chroma .no,
+.chroma .nl,
+.chroma .gh {
+    color: var(--syn-const);
+    font-weight: bold;
+}
+
+/* Classes, Exceptions & Entities */
+.chroma .nc,
+.chroma .ne {
+    color: var(--syn-cls);
+    font-weight: bold;
+}
+
+.chroma .ni {
+    color: var(--syn-cls);
+}
+
+/* Functions & Decorators */
+.chroma .nd,
+.chroma .nf,
+.chroma .fm {
+    color: var(--syn-fn);
+    font-weight: bold;
+}
+
+/* HTML/XML Tags & Other Names */
+.chroma .nt {
+    color: var(--syn-tag);
+}
+
+.chroma .nx {
+    color: var(--syn-fg);
+}
+
+/* Strings & Numbers */
+.chroma .l,
+.chroma .s,
+.chroma .sb,
+.chroma .sc,
+.chroma .sd,
+.chroma .s2,
+.chroma .si,
+.chroma .sx,
+.chroma .s1,
+.chroma .ss {
+    color: var(--syn-str);
+}
+
+.chroma .m,
+.chroma .mb,
+.chroma .mf,
+.chroma .mh,
+.chroma .mi,
+.chroma .il,
+.chroma .mo {
+    color: var(--syn-num);
+}
+
+/* Comments, Output & Formatting */
+.chroma .c,
+.chroma .ch,
+.chroma .cm,
+.chroma .c1,
+.chroma .ge {
+    color: var(--syn-cmt);
+    font-style: italic;
+}
+
+.chroma .cs,
+.chroma .cp,
+.chroma .cpf {
+    color: var(--syn-cmt);
+    font-weight: bold;
+    font-style: italic;
+}
+
+.chroma .go,
+.chroma .gp {
+    color: var(--syn-cmt);
+}
+
+.chroma .gs {
+    font-weight: bold;
+}
+
+.chroma .gl {
+    text-decoration: underline;
+}
+
+/* Diff Highlights */
+.chroma .gd {
+    color: var(--syn-del);
+    background-color: var(--syn-del-bg);
+}
+
+.chroma .gi {
+    color: var(--syn-add);
+    background-color: var(--syn-add-bg);
+}

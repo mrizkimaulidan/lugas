@@ -1,0 +1,46 @@
+{{ define "main" }}
+<!-- About section -->
+{{ with .Site.GetPage "_about" }}
+<section class="section">
+  {{ .Content }}
+</section>
+{{ end }}
+
+<!-- Writing section -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-title">Writing</span>
+    <a href="{{ "posts/" | relURL }}" class="section-more">All posts →</a>
+  </div>
+
+  {{ range sort (where .Site.RegularPages "Section" "posts") "Date" "desc" }}
+  <article class="entry-item">
+    <a href="{{ .RelPermalink }}" class="entry-link">
+      <span class="entry-title">{{ .Title }}</span>
+      {{- /* Use originalYear if provided, otherwise fall back to publication year */ -}}
+      {{- $year := "" -}}
+      {{- with .Params.originalYear -}}
+        {{- $year = . -}}
+      {{- else -}}
+        {{- if not .Date.IsZero -}}
+          {{- $year = .Date.Format "2006" -}}
+        {{- end -}}
+      {{- end -}}
+      {{- with $year }}
+      <span class="meta">({{ . }})</span>
+      {{- end }}
+      {{ with .Description }}
+      <div class="entry-desc">{{ . }}</div>
+      {{ end }}
+    </a>
+  </article>
+  {{ end }}
+</section>
+
+<!-- Contact footer -->
+{{ with .Site.GetPage "_contact" }}
+<footer class="contact">
+  {{ .Content }}
+</footer>
+{{ end }}
+{{ end }}

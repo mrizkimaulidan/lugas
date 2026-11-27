@@ -1,0 +1,21 @@
+{{ define "main" }}
+<article>
+  <!-- Article header and metadata -->
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    <div class="meta">
+      {{- if not .Date.IsZero -}}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time> · {{ end -}}
+      {{ .ReadingTime }} min read
+    </div>
+  </header>
+
+  <!-- Rendered Markdown body -->
+  <div class="post-content">
+    {{ .Content }}
+  </div>
+</article>
+
+<!-- Back to home navigation -->
+<a href="{{ "/" | relURL }}" class="back-link">← Back to home</a>
+{{ end }}
