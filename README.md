@@ -7,6 +7,7 @@ A minimalist, zero-dependency blogging theme for Hugo.
 ## Features
 
 - **Zero external frameworks & requests:** Pure HTML, CSS, and vanilla JavaScript—CSS is bundled, minified, and inlined directly into `<head>`, while JS is minified and fingerprinted via Hugo Pipes
+- **Instant SPA-like navigation:** Built-in vanilla JavaScript router swaps main page content without full reloads, backed by an in-memory HTML cache and a `spa:navigate` lifecycle event
 - **Automatic dark & light mode:** Respects system color scheme (`prefers-color-scheme`) with a persistent manual toggle and zero-flicker loading
 - **Adaptive syntax highlighting:** Built-in Chroma color scheme that switches automatically between GitHub Light and GitHub Dark palettes, paired with a one-click copy button
 - **Build-time LaTeX math (MathML):** Renders LaTeX equations into native MathML at build time using Hugo's `transform.ToMath`—no client-side JavaScript or external fonts required
@@ -23,13 +24,13 @@ A minimalist, zero-dependency blogging theme for Hugo.
 ### Option 1: Add as a Git submodule (recommended)
 
 ```bash
-git submodule add https://github.com/mrizkimaulidan/lugas.git themes/lugas
+git submodule add [https://github.com/mrizkimaulidan/lugas.git](https://github.com/mrizkimaulidan/lugas.git) themes/lugas
 ```
 
 ### Option 2: Clone the repository
 
 ```bash
-git clone https://github.com/mrizkimaulidan/lugas.git themes/lugas
+git clone [https://github.com/mrizkimaulidan/lugas.git](https://github.com/mrizkimaulidan/lugas.git) themes/lugas
 ```
 
 ## Configuration
@@ -97,9 +98,8 @@ Optional front matter parameters:
 
 Mathematical expressions written in LaTeX syntax are converted directly into native **MathML** at build time via `layouts/_markup/render-passthrough.html` (`transform.ToMath`), resulting in zero client-side JavaScript overhead:
 
-Inline math: `$E = mc^2$` or `\(E = mc^2\)`
-
-Block math:
+- **Inline math:** `$E = mc^2$` or `\(E = mc^2\)`
+- **Block math:**
 
 ```latex
 $$
@@ -132,6 +132,7 @@ hugo new posts/<post-name>.md
 
 Lugas is inspired by and adapted from [Ritzy](https://github.com/ddritzenhoff/ritzy) by Dominik Ritzenhoff (MIT License), sharing a minimalist editorial spirit while introducing distinct technical features for Hugo `v0.170.1+`:
 
+- **Zero-dependency SPA navigation:** Intercepts internal links to swap `#app-main` content instantaneously without full page reloads, using a capped in-memory cache and graceful fallback to standard navigation.
 - **Build-time MathML (`transform.ToMath`):** Converts LaTeX expressions into native MathML during Hugo build via a custom passthrough render hook without client-side math libraries.
 - **Zero-flicker dark/light toggle & adaptive Chroma:** Pairs system theme detection and persistent toggle state with automatic GitHub Light/Dark code highlighting and a copy button.
 - **Hugo Pipes asset pipeline & custom markup hooks:** Bundles, minifies, and inlines CSS while minifying/fingerprinting JS, alongside custom render hooks (`render-passthrough.html`, `render-table.html`) and template structure.
