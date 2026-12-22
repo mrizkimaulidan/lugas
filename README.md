@@ -24,13 +24,13 @@ A minimalist, zero-dependency blogging theme for Hugo.
 ### Option 1: Add as a Git submodule (recommended)
 
 ```bash
-git submodule add [https://github.com/mrizkimaulidan/lugas.git](https://github.com/mrizkimaulidan/lugas.git) themes/lugas
+git submodule add https://github.com/mrizkimaulidan/lugas.git themes/lugas
 ```
 
 ### Option 2: Clone the repository
 
 ```bash
-git clone [https://github.com/mrizkimaulidan/lugas.git](https://github.com/mrizkimaulidan/lugas.git) themes/lugas
+git clone https://github.com/mrizkimaulidan/lugas.git themes/lugas
 ```
 
 ## Configuration
