@@ -24,6 +24,13 @@
     </svg>
   </button>
 
+  <footer class="container">
+    <p>
+      Powered by <a href="https://gohugo.io/">Hugo</a> and
+      <a href="https://github.com/mrizkimaulidan/lugas">Lugas</a>.
+    </p>
+  </footer>
+
   <!-- Minified and fingerprinted theme script -->
   {{- $js := resources.Get "js/main.js" | minify | fingerprint -}}
   <script src="{{ $js.RelPermalink }}" defer></script>

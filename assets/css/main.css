@@ -68,6 +68,19 @@ body {
     padding: 60px 20px;
 }
 
+footer.container {
+    padding-top: 20px;
+    padding-bottom: 32px;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+}
+
 /* ==========================================================================
    Typography
    ========================================================================== */
